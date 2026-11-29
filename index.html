@@ -1140,6 +1140,29 @@ tr.srch-flash{animation:none}tr.srch-flash>td{animation:srchRow 2.4s ease}
 .sk-gull .sk-ls b{background:#E3ECF4}.sk-gull .sk-ok{background:linear-gradient(#5B6B8C,#4A5670);color:#fff;box-shadow:0 4px 0 #2F384D}
 .sk-gull .sk-art{animation:gullFly 2.4s ease-in-out .3s infinite}
 @keyframes gullFly{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-6px) rotate(-3deg)}}
+
+/* other cruise lines: just the cabin number, no link */
+.cabtag{display:inline-block;align-self:flex-start;margin:8px 0 6px;padding:4px 12px;border-radius:999px;background:#EEF5FC;border:1.5px solid #CFE0F2;font:700 14px var(--body);color:var(--ink)}
+
+/* compact trip summary rows */
+.ts-ports{table-layout:fixed}
+.ts-ports th:nth-child(2),.ts-ports th:nth-child(3){width:46px}
+.ts-ports th:last-child{width:48px !important}
+.ts-ports th{overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important;word-break:normal !important;overflow-wrap:normal !important;font-size:10.5px !important;line-height:1.2 !important}
+.ts-ports td:first-child{overflow:hidden}
+.ts-n .shipb.sm{height:22px;padding:0 4px;gap:1px;font-size:12px;margin:0 0 0 2px;flex:none}
+.ts-n .shipb.sm .shipe{font-size:14px}
+.ts-ports td{padding:5px 3px}
+.ts-n{display:flex;align-items:center;gap:6px;min-width:0}
+.ts-n b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts-n .mflag{width:20px;height:14px;flex:none;border-radius:2px}
+.ts-l2{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:2px;font-size:12px;color:var(--muted);white-space:nowrap}
+.ts-l2 .wxchip{margin:0;padding:0;font-size:12px;line-height:20px;background:none;border:0;box-shadow:none;gap:1px;letter-spacing:-.2px}
+.ts-l2 .ts-d{white-space:nowrap}
+.tsi{display:inline-grid;place-items:center;width:24px;height:22px;padding:0;border-radius:7px;font-size:12.5px;flex:none;--face:#FFF3C4;--edge:#E3C443;box-shadow:0 2px 0 var(--edge)}
+.ts-l2 .shipb.sm{height:22px;padding:0 4px;gap:1px;font-size:12px;margin:0;flex:none}
+.ts-l2 .shipb.sm .shipe{font-size:14px}
+.ts-ports .ts-avg{min-width:34px;height:26px;border-radius:9px}
 </style>
 </head>
 <body>
@@ -1171,8 +1194,8 @@ tr.srch-flash{animation:none}tr.srch-flash>td{animation:srchRow 2.4s ease}
 <script>
 (function(){
 /* Bump APP_VERSION and APP_UPDATED every time a new copy is uploaded. APP_UPDATED is always Eastern time (ET). */
-const APP_VERSION = "23.1";
-const APP_UPDATED = "Nov 26, 2026, 10:25 PM ET";
+const APP_VERSION = "23.4";
+const APP_UPDATED = "Nov 28, 2026, 1:15 PM ET";
 /* Entries stay editable for 48 hours, then lock. Unlock from the Save As window (⚙️ Settings → 🔒 Editing lock). */
 const LOCK_HOURS = 48, LOCK_MS = LOCK_HOURS*3600*1000;
 let editingUnlocked = false;                       // this device only; resets when the app is reopened
@@ -1839,7 +1862,8 @@ function renderHead(){
     <div class="eyebrow">${t.ship ? esc(t.ship) + "<br>" : ""}${esc(fmtRange(t.start,t.end))}</div>
     <h1>${esc(titleCase(t.name))}</h1>
     <div class="route">${route}</div>
-    ${t.ship && !tripDone(t) ? `<a class="cabbtn b3d" href="${esc(deckPlanUrl(t))}" target="_blank" rel="noopener" aria-label="${t.cabin ? "Cabin " + esc(t.cabin) + ": open" : "Open"} the ${esc(t.ship)} deck plan"><span class="cb-k" aria-hidden="true">${CABIN_ICON}</span><span>${t.cabin ? `<span class="cb-n">${esc(t.cabin)}</span>` : `<span class="cb-n">Deck plan</span>`}</span><span class="cb-q" aria-hidden="true">↗</span></a>` : ""}
+    ${tripDone(t) ? "" : /princess/i.test(t.ship || "") ? `<a class="cabbtn b3d" href="${esc(deckPlanUrl(t))}" target="_blank" rel="noopener" aria-label="${t.cabin ? "Cabin " + esc(t.cabin) + ": open" : "Open"} the ${esc(t.ship)} deck plan"><span class="cb-k" aria-hidden="true">${CABIN_ICON}</span><span>${t.cabin ? `<span class="cb-n">${esc(t.cabin)}</span>` : `<span class="cb-n">Deck plan</span>`}</span><span class="cb-q" aria-hidden="true">↗</span></a>`
+      : t.cabin ? `<span class="cabtag">🛏️ Cabin ${esc(t.cabin)}</span>` : ""}
     <button type="button" class="srchbtn" data-search aria-label="Search everything">${SRCH_ICON}</button>`;
 }
 
@@ -3608,7 +3632,7 @@ function tripRecord(x, cur){
         ${editTrip!==x.id && routeMapFor(x) ? `<button type="button" class="mapcard photo tripmapcard" data-routezoom="${x.id}" aria-label="Enlarge the itinerary map"><img src="${esc(routeMapFor(x).src)}" alt="${esc(routeMapFor(x).alt)}"><span class="zoomtag">Tap to enlarge</span></button>`
           : editTrip!==x.id && ports.length ? `<div class="mapcard tripmapcard"><canvas data-tripmap="${x.id}" role="img" aria-label="Map of the ports on this trip"></canvas><div class="mapnote"></div></div>` : ""}
         ${editTrip===x.id ? tripEditor(x, ports) : ports.length ? `<table class="ts-ports"><thead><tr><th>Port</th><th class="c1">${esc(x.p1)}</th><th class="c2">${esc(x.p2)}</th><th>Avg</th></tr></thead><tbody>
-          ${ports.map(pt => `<tr data-srow="${pt.id}"><td><b>${esc(pt.name)}</b>${pt.date || pt.wx || pt.wxManual ? `<small>${pt.date ? esc(fmtDate(pt.date,{month:"short",day:"numeric"})) : ""}${wxChip(pt, x)}</small>` : ""}${hlAndShips(x, pt)}</td>${pt.skip ? `<td colspan="3" class="num"><small>🚫 Missed · not scored</small></td>` : `<td class="num">${pt.s1??"–"}</td><td class="num">${pt.s2??"–"}</td><td class="num"><span class="ts-avg tone-${scoreTone(portAvg(pt))}">${fmt1(portAvg(pt))}</span></td>`}</tr>`).join("")}
+          ${ports.map(pt => `<tr data-srow="${pt.id}"><td>${tsPortCell(x, pt)}</td>${pt.skip ? `<td colspan="3" class="num"><small>🚫 Missed · not scored</small></td>` : `<td class="num">${pt.s1??"–"}</td><td class="num">${pt.s2??"–"}</td><td class="num"><span class="ts-avg tone-${scoreTone(portAvg(pt))}">${fmt1(portAvg(pt))}</span></td>`}</tr>`).join("")}
           </tbody><tfoot><tr><td>Average</td><td class="num">${fmt1(a1)}</td><td class="num">${fmt1(a2)}</td><td class="num"><span class="ts-big tone-${scoreTone(cruise)}" title="Cruise score">${fmt1(cruise)}</span></td></tr></tfoot></table>`
           : `<p class="ts-empty">No ports added for this trip.</p>`}
         ${editTrip===x.id ? "" : bestOfCruise(x, ports)}
@@ -3759,7 +3783,7 @@ document.addEventListener("click", e => {
 function highlightButtons(t, pt, small){
   const has = !!stopNoteText(pt), can = canStopNote(t, pt), past = pastVisits(t, pt).length;
   let h = "";
-  if(has) h += `<button type="button" class="b3d snview ${small ? "sm" : ""}" data-stopnoteview="${t.id}|${pt.id}" aria-label="${esc(hlCity(pt))} highlights">${small ? "✨ Highlights" : esc(hlCity(pt)) + " highlights"}</button>`;
+  if(has) h += `<button type="button" class="b3d snview ${small ? "sm" : ""}" data-stopnoteview="${t.id}|${pt.id}" aria-label="${esc(hlCity(pt))} highlights">${small ? "📖 Highlights" : esc(hlCity(pt)) + " highlights"}</button>`;
   else if(can && !pt.skip && !small) h += `<button type="button" class="b3d snview add ${small ? "sm" : ""}" data-stopnoteadd="${t.id}|${pt.id}">Add ${esc(hlCity(pt))} highlights</button>`;
   if(past) h += `<button type="button" class="b3d pvbtn ${small ? "sm" : ""}" data-pastvisit="${t.id}|${pt.id}">💡 Last time in ${esc(hlCity(pt))}</button>`;
   return h ? `<span class="hlrow">${h}</span>` : "";
@@ -3987,6 +4011,14 @@ function shipsLine(t, pt, small){
     : `<span class="shipb ro ${small ? "sm" : ""}" role="img" aria-label="${esc(label)}" title="${esc(label)}">${inner}</span>`;
 }
 // Trips page: highlights and the ship chip share one row
+// trip summary: two short lines per port: flag + city, then date · weather · ✨ · 🚢
+function tsPortCell(x, pt){
+  const hl = stopNoteText(pt) ? `<button type="button" class="tsi b3d" data-stopnoteview="${x.id}|${pt.id}" aria-label="${esc(hlCity(pt))} highlights">📖</button>` : "";
+  const pv = pastVisits(x, pt).length ? `<button type="button" class="tsi b3d" data-pastvisit="${x.id}|${pt.id}" aria-label="Last time in ${esc(hlCity(pt))}">💡</button>` : "";
+  const sh = pt.skip ? "" : shipsLine(x, pt, true);
+  return `<div class="ts-n" title="${esc(pt.name)}">${miniFlag(pt.name)}<b>${esc(hlCity(pt))}</b>${sh}</div>
+    <div class="ts-l2">${pt.date ? `<span class="ts-d">${esc(fmtDate(pt.date, {month:"short", day:"numeric"}))}</span>` : ""}${wxChip(pt, x)}${hl}${pv}</div>`;
+}
 function hlAndShips(x, pt){
   const h = highlightButtons(x, pt, true), sh = pt.skip ? "" : shipsLine(x, pt, true);
   if(!sh) return h;
