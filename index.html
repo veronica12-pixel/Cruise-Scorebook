@@ -516,6 +516,7 @@ nav.tabs button[aria-current="page"]{color:var(--on-pastel);background:linear-gr
 .pf-sc select{width:62px;flex:none;padding:6px 6px}
 .pf-sc.p1,.pf-sc.p2{background:var(--ps);color:var(--pd)}
 .pf-add{align-self:flex-start}
+.pf-missed.soft{color:var(--muted);background:var(--bg)}
 .pf-missed{font-weight:700;color:#A3262A;background:#FDECEC;border-radius:12px;padding:10px 12px;font-size:14px}
 .pf-skip.on{--face:#FDECEC;--edge:#EDB8B8;color:#A3262A}
 .itin-thumb{display:block;width:100%;border-radius:12px;border:1px solid var(--line)}
@@ -893,6 +894,18 @@ button.best-row:hover,button.best-row:focus-visible{background:rgba(255,255,255,
 button.best-row:active{background:rgba(255,255,255,.85)}
 .best-t b{display:flex;align-items:center;gap:7px;min-width:0}
 .best-t small.go{color:#8A6A10;font-weight:700}
+/* one line when there's room; with big text the 📖 and score drop to a second line */
+.best-row{display:flex;align-items:center;gap:8px;padding:8px 2px}.best-row .best-m{font-size:21px}
+.best-body{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}
+.best-body>.best-t{flex:1 1 7.5em;min-width:0}.best-t b>span{overflow-wrap:anywhere}
+.best-body .best-t small{white-space:normal;overflow:visible;line-height:1.3;margin-top:2px}.best-t small .nw{white-space:nowrap}
+.best-end{display:flex;align-items:center;gap:10px;margin-left:auto}
+.ts-hotels{margin:2px 0 6px}
+.tsh-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n c" "d d";column-gap:10px;row-gap:2px;padding:9px 2px;border-bottom:1px solid var(--line,#E6E0F2)}
+.tsh-row:last-child{border-bottom:0}
+.tsh-n{grid-area:n;font-size:1.05em;overflow-wrap:anywhere}
+.tsh-c{grid-area:c;align-self:center;font-weight:800;color:#2F2A42;background:#EEE6FA;border-radius:999px;padding:.15em .65em;font-size:.9em;white-space:nowrap}
+.tsh-d{grid-area:d;color:var(--muted);font-size:.85em;line-height:1.35}.tsh-d .nw{white-space:nowrap}
 .best-chev{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#FFF3C4;color:#8A6A10;font-weight:800;box-shadow:0 2px 0 #E3C443}
 .mflag{flex:none;width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.18);background:#fff}
 .mflag.emo{box-shadow:none;background:none;font-size:17px;line-height:16px;text-align:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
@@ -1161,6 +1174,7 @@ tr.srch-flash{animation:none}tr.srch-flash>td{animation:srchRow 2.4s ease}
 .ts-ports tbody td.c-n{grid-area:n;text-align:left;padding-bottom:0}
 .ts-ports tbody td.c-i{grid-area:i;text-align:left;min-width:0}
 .ts-ports tbody td.num{text-align:center}
+.ts-ports tbody td.c-miss .nw{white-space:nowrap}
 .ts-ports tbody td.c-miss{grid-column:2 / span 3;text-align:right}
 .ts-ports tfoot tr{border-top:2px solid var(--line);padding-top:6px}
 .ts-ports tfoot td{text-align:center;padding-top:6px}.ts-ports tfoot td:first-child{text-align:left}
@@ -1208,8 +1222,8 @@ tr.srch-flash{animation:none}tr.srch-flash>td{animation:srchRow 2.4s ease}
 <script>
 (function(){
 /* Bump APP_VERSION and APP_UPDATED every time a new copy is uploaded. APP_UPDATED is always Eastern time (ET). */
-const APP_VERSION = "23.8";
-const APP_UPDATED = "Nov 29, 2026, 12:40 AM ET";
+const APP_VERSION = "24.3";
+const APP_UPDATED = "Nov 29, 2026, 3:55 PM ET";
 /* Entries stay editable for 48 hours, then lock. Unlock from the Save As window (⚙️ Settings → 🔒 Editing lock). */
 const LOCK_HOURS = 48, LOCK_MS = LOCK_HOURS*3600*1000;
 let editingUnlocked = false;                       // this device only; resets when the app is reopened
@@ -2047,13 +2061,13 @@ const PARTY_GAMES = [
   {key:"farkle",   name:"Farkle",        group:"Dice games", live:true, ic:"🔥", mode:"high", target:10000,targets:[5000,10000,0],   c:"#FFDDB8", e:"#E9A35E"},
   {key:"scrabble", name:"Scrabble",      group:"Board & tile games", live:true, ic:"🔤", mode:"high", target:0, targets:[0],          c:"#F7EBCB", e:"#D2B66A"},
   {key:"mahjong", name:"Mahjong", group:"Board & tile games", ic:"🀄", mode:"high", target:0, targets:[0,500,1000], steps:[5,10,25,50], c:"#D9F2E1", e:"#7FBF95"},
-  {key:"backgammon", name:"Backgammon", group:"Board & tile games", ic:"BG", mode:"high", target:7, targets:[3,5,7,11,0], steps:[1,2,3,4], c:"#F3DCC0", e:"#B98552"},
+  {key:"backgammon", two:true, name:"Backgammon", group:"Board & tile games", ic:"BG", mode:"high", target:7, targets:[3,5,7,11,0], steps:[1,2,3,4], c:"#F3DCC0", e:"#B98552"},
   {key:"monopoly", name:"Monopoly",     group:"Board & tile games", live:true, ic:"🎩", mode:"high", target:0, targets:[0], steps:[10,50,100,500], c:"#DDF1DC", e:"#86BF84"},
   {key:"rummikub", name:"Rummikub",      group:"Board & tile games", ic:"🔢", mode:"high", target:0, targets:[0],          c:"#D9F2EC", e:"#86C9B8"},
   {key:"qwirkle",  name:"Qwirkle",      group:"Board & tile games", live:true, ic:"🔷", mode:"high", target:0, targets:[0], steps:[1,5,6,12], c:"#D6E6FF", e:"#86A8E3"},
   {key:"bananagrams",name:"Bananagrams",group:"Board & tile games", ic:"🍌", mode:"high", target:0, targets:[0,3,5], steps:[1], c:"#FFF2B8", e:"#E2C551"},
-  {key:"chess",    name:"Chess",        group:"Board & tile games", ic:"♟️", mode:"high", target:0, targets:[0,3,5], steps:[1], c:"#E6E3EE", e:"#A39DB8"},
-  {key:"checkers", name:"Checkers",     group:"Board & tile games", ic:"⚫", mode:"high", target:0, targets:[0,3,5], steps:[1], c:"#FFD9D9", e:"#E08F8F"},
+  {key:"chess", two:true,    name:"Chess",        group:"Board & tile games", ic:"♟️", mode:"high", target:0, targets:[0,3,5], steps:[1], c:"#E6E3EE", e:"#A39DB8"},
+  {key:"checkers", two:true, name:"Checkers",     group:"Board & tile games", ic:"⚫", mode:"high", target:0, targets:[0,3,5], steps:[1], c:"#FFD9D9", e:"#E08F8F"},
   {key:"mextrain", name:"Mexican Train", group:"Board & tile games", ic:"🚂", mode:"low",  target:0, targets:[0],          c:"#E0F0D2", e:"#9CC67E"},
   {key:"uno",      name:"UNO",           group:"Party games", ic:"UNO", mode:"high", target:500, targets:[250,500,0],     c:"#FFD0CC", e:"#E3857C"},
   {key:"phase10",  name:"Phase 10",      group:"Party games", ic:"🔟", mode:"low",  target:0,   targets:[0],              c:"#D3E6FF", e:"#86ACE0"},
@@ -2116,14 +2130,16 @@ function drawPicker(){
     </div></div>`;
   } else {
     const g = PG(ps.key); if(ps.target == null) ps.target = g.target;
+    if(g.two) ps.n = 2;
     while(ps.names.length < ps.n) ps.names.push("");
     root.innerHTML = `<div class="scrim" data-close><div class="sheet picker" role="dialog" aria-modal="true" aria-labelledby="pkT">
       <div class="pk-head">${gameLogo(g.key, "big")}<div><h3 id="pkT">${esc(g.name)}</h3><small>${esc(pgRule(g, ps.target))}</small></div></div>
-      <div class="pk-h">How many players?</div>
-      <div class="pk-count" role="group" aria-label="Number of players">${[2,3,4,5,6].map(n => `<button type="button" class="b3d" data-pkn="${n}" aria-pressed="${ps.n === n}">${n}</button>`).join("")}</div>
+      ${g.two ? `<div class="pk-h">2 players · ${esc(g.name)} is a game for two</div>` : `<div class="pk-h">How many players?</div>
+      <div class="pk-count" role="group" aria-label="Number of players">${[2,3,4,5,6].map(n => `<button type="button" class="b3d" data-pkn="${n}" aria-pressed="${ps.n === n}">${n}</button>`).join("")}</div>`}
       <div class="pk-h">Players' names</div>
       <div class="pk-names">${Array.from({length:ps.n}, (_, i) => `<label><span>${i + 1}</span><input data-pkname="${i}" value="${esc(ps.names[i] || "")}" placeholder="Player ${i + 1}" maxlength="18" autocomplete="off"></label>`).join("")}</div>
       ${(() => { const have = ps.names.slice(0, ps.n).map(n => (n || "").trim().toLowerCase()), left = usualPlayers().filter(n => !have.includes(n.toLowerCase()));
+        if(g.two && have.every(Boolean)) return "";
         return left.length ? `<div class="pk-quick"><span>⭐ Usual players · tap to add</span>${left.map(n => `<button type="button" class="up-chip pick b3d" data-pkquick="${esc(n)}">＋ ${esc(n)}</button>`).join("")}</div>` : ""; })()}
       ${g.targets.length > 1 ? `<div class="pk-h">${g.mode === "elim" ? "Out at" : g.mode === "low" ? "Game ends at" : "Play to"}</div>
       <div class="pk-count" role="group">${g.targets.map(v => `<button type="button" class="b3d" data-pkt="${v}" aria-pressed="${ps.target === v}">${v ? v.toLocaleString() : "No limit"}</button>`).join("")}</div>` : ""}
@@ -2168,6 +2184,7 @@ document.addEventListener("click", e => {
   const nb = e.target.closest("[data-pkn]"); if(nb){ ps.n = +nb.dataset.pkn; drawPicker(); return; }
   const qb = e.target.closest("[data-pkquick]"); if(qb){ const name = qb.dataset.pkquick;
     let i = ps.names.slice(0, ps.n).findIndex(n => !(n || "").trim());
+    if(i < 0 && PG(ps.key).two){ const m = $("#pkMsg"); if(m) m.textContent = "This is a game for two. Clear a name first."; return; }
     if(i < 0){ if(ps.n >= 6){ const m = $("#pkMsg"); if(m) m.textContent = "Six players is the most."; return; } ps.n += 1; i = ps.n - 1; }
     ps.names[i] = name; drawPicker(); return; }
   const tb = e.target.closest("[data-pkt]"); if(tb){ ps.target = +tb.dataset.pkt; drawPicker(); return; }
@@ -2371,7 +2388,7 @@ function renderParty(){
     <div class="target"><label for="ptarget">${g.mode === "high" ? "Play to" : "Game ends at"}</label>
       <select id="ptarget">${tl.map(v => `<option value="${v}" ${L === v ? "selected" : ""}>${v.toLocaleString()} points</option>`).join("")}${g.mode !== "elim" ? `<option value="0" ${!L ? "selected" : ""}>No limit</option>` : ""}</select>
     </div>
-    <button type="button" class="b3d addp3d" data-pkplayers="${p.game}">${p.players.length > 2 ? "Add or change players" : "Add a player"}</button>
+    <button type="button" class="b3d addp3d" data-pkplayers="${p.game}">${PG(p.game).two ? "Change players" : p.players.length > 2 ? "Add or change players" : "Add a player"}</button>
     ${tripSeries(g.name, p.players.map(n => [n, wins(n)]))}
     ${/^c_/.test(p.game) && (editingUnlocked || Date.now() - (PG(p.game).createdAt || 0) < LOCK_MS) ? `<button type="button" class="btn danger b3d delcustom" data-act="pdelgame">🗑️ Delete the game “${esc(g.name)}”</button>` : ""}`;
 }
@@ -2640,8 +2657,8 @@ function pastTripForm(){
     <div class="pf-h">Score the ports from 1 to 10</div>
     <div class="pf-port end">
       <div class="pf-name"><span class="port-kind">Departure</span><b id="pf-depname">${esc(d.from || "Sailed from")}</b></div>
-      ${d.dep.skip ? `<div class="pf-missed">🚫 Missed · not scored</div>` : `<div class="pf-scores">${pfScore("dep.s1", d.dep.s1, 1)}${pfScore("dep.s2", d.dep.s2, 2)}</div>`}
-      <button type="button" class="xbtn pf-skip ${d.dep.skip ? "on" : ""}" data-pfskip="dep">${d.dep.skip ? "↩️ We visited · score it" : "🚫 Missed this port"}</button>
+      ${d.dep.skip ? `<div class="pf-missed soft">${skipMsg("start")}</div>` : `<div class="pf-scores">${pfScore("dep.s1", d.dep.s1, 1)}${pfScore("dep.s2", d.dep.s2, 2)}</div>`}
+      <button type="button" class="xbtn pf-skip ${d.dep.skip ? "on" : ""}" data-pfskip="dep">${d.dep.skip ? "↩️ We visited · score it" : skipBtn("start")}</button>
     </div>
     ${d.ports.map((pt, i) => `<div class="pf-port">
       <div class="pf-row">
@@ -2654,8 +2671,8 @@ function pastTripForm(){
     <button type="button" class="btn b3d pf-add" data-act="pfaddport">+ Add another port</button>
     <div class="pf-port end">
       <div class="pf-name"><span class="port-kind">Arrival</span><b id="pf-arrname">${esc(d.to || "Sailed to")}</b></div>
-      ${d.arr.skip ? `<div class="pf-missed">🚫 Missed · not scored</div>` : `<div class="pf-scores">${pfScore("arr.s1", d.arr.s1, 1)}${pfScore("arr.s2", d.arr.s2, 2)}</div>`}
-      <button type="button" class="xbtn pf-skip ${d.arr.skip ? "on" : ""}" data-pfskip="arr">${d.arr.skip ? "↩️ We visited · score it" : "🚫 Missed this port"}</button>
+      ${d.arr.skip ? `<div class="pf-missed soft">${skipMsg("end")}</div>` : `<div class="pf-scores">${pfScore("arr.s1", d.arr.s1, 1)}${pfScore("arr.s2", d.arr.s2, 2)}</div>`}
+      <button type="button" class="xbtn pf-skip ${d.arr.skip ? "on" : ""}" data-pfskip="arr">${d.arr.skip ? "↩️ We visited · score it" : skipBtn("end")}</button>
     </div>
     <div class="pf-h">Final game score for the trip</div>
     ${winsFields("data-pf", "wins.", d.wins, "Alessandra", "Kirk", false)}
@@ -2754,9 +2771,9 @@ function hotelSummary(x){
   const hs = sortHotels(x.hotels).filter(h => h.name || h.city);
   if(!hs.length) return "";
   return `<div class="ts-h"><span>Hotels</span><span>${hs.length} stay${hs.length === 1 ? "" : "s"}</span></div>
-    <table class="ts-ports"><thead><tr><th>Hotel</th><th>Nights</th></tr></thead><tbody>
-    ${hs.map(h => { const n = nightsOf(h.in, h.out); return `<tr><td><b>${esc(h.name || h.city)}</b><small>${esc([h.when === "after" ? "After" : "Before", h.name && h.city ? h.city : "", h.in ? fmtDate(h.in, {month:"short", day:"numeric"}) + (h.out ? " – " + fmtDate(h.out, {month:"short", day:"numeric"}) : "") : ""].filter(Boolean).join(" · "))}</small></td><td class="num">${n || "–"}</td></tr>`; }).join("")}
-    </tbody></table>`;
+    <div class="ts-hotels">
+    ${hs.map(h => { const n = nightsOf(h.in, h.out); return `<div class="tsh-row"><b class="tsh-n">🏨 ${esc(h.name || h.city)}</b><span class="tsh-c">${n ? `${n} night${n === 1 ? "" : "s"}` : ""}</span><small class="tsh-d">${[h.when === "after" ? "After" : "Before", h.name && h.city ? h.city : "", h.in ? fmtDate(h.in, {month:"short", day:"numeric"}) + (h.out ? " – " + fmtDate(h.out, {month:"short", day:"numeric"}) : "") : ""].filter(Boolean).map(v => `<span class="nw">${esc(v)}</span>`).join(" · ")}</small></div>`; }).join("")}
+    </div>`;
 }
 function setHotel(t, path, v){
   const [id, f] = path.split("."), h = (t.hotels || []).find(x => x.id === id); if(!h || hotelLocked(h)) return null;
@@ -3204,6 +3221,8 @@ function sortPorts(list){
 /* ---------- Ports: rate each stop ---------- */
 const avg = arr => { const v = arr.filter(x => typeof x === "number"); return v.length ? v.reduce((a,b)=>a+b,0)/v.length : null; };
 const fmt1 = x => x === null ? "–" : (Math.round(x*10)/10).toFixed(1).replace(/\.0$/,"");
+function skipMsg(kind){ return kind === "end" ? "🧳 Disembarked · not scored" : kind === "start" ? "🚢 Embarked · not scored" : "🚫 Missed · not scored"; }
+function skipBtn(kind){ return kind === "end" ? "🧳 Not visiting · don't score" : kind === "start" ? "🚢 Not visiting · don't score" : "🚫 Missed this port"; }
 function portAvg(pt){ return pt.skip ? null : avg([pt.s1, pt.s2]); }
 function scoreTone(x){ return x === null ? "none" : x >= 8 ? "hi" : x >= 5 ? "mid" : "lo"; }
 let portDraft = {name:"", date:""}, editingPort = null;
@@ -3246,7 +3265,7 @@ function renderPorts(){
             : `<div class="port-t">${pt.kind?`<span class="port-kind">${pt.kind==="start"?"Departure":"Arrival"}</span>`:""}${portTitle(pt.name)}<span class="pdate">${pt.date ? esc(fmtDate(pt.date,{weekday:"short",month:"short",day:"numeric"})) : "No date"}${wxChip(pt, t)}</span></div>`}
           <div class="port-avg tone-${scoreTone(pa)}"><b class="num">${fmt1(pa)}</b><span>avg</span></div>
         </div>
-        ${pt.skip ? `<div class="skipnote">🚫 Didn't visit · not scored</div>` : ""}
+        ${pt.skip ? `<div class="skipnote">${skipMsg(pt.kind)}</div>` : ""}
         <div class="port-rates" ${pt.skip ? "hidden" : ""}>
           ${(() => { return [1,2].map(w => { const v = w===1 ? pt.s1 : pt.s2, nm = w===1 ? t.p1 : t.p2, lk = scoreLocked(pt, w); return `
           <div class="rate p${w}" role="group" aria-label="${esc(nm)}'s score for ${esc(pt.name)}">
@@ -3642,7 +3661,7 @@ function tripRecord(x, cur){
         ${editTrip!==x.id && routeMapFor(x) ? `<button type="button" class="mapcard photo tripmapcard" data-routezoom="${x.id}" aria-label="Enlarge the itinerary map"><img src="${esc(routeMapFor(x).src)}" alt="${esc(routeMapFor(x).alt)}"><span class="zoomtag">Tap to enlarge</span></button>`
           : editTrip!==x.id && ports.length ? `<div class="mapcard tripmapcard"><canvas data-tripmap="${x.id}" role="img" aria-label="Map of the ports on this trip"></canvas><div class="mapnote"></div></div>` : ""}
         ${editTrip===x.id ? tripEditor(x, ports) : ports.length ? `<table class="ts-ports"><thead><tr><th>Port</th><th class="c1">${esc(x.p1)}</th><th class="c2">${esc(x.p2)}</th><th>Avg</th></tr></thead><tbody>
-          ${ports.map(pt => `<tr data-srow="${pt.id}">${tsPortCell(x, pt)}${pt.skip ? `<td colspan="3" class="num c-miss"><small>🚫 Missed · not scored</small></td>` : `<td class="num">${pt.s1??"–"}</td><td class="num">${pt.s2??"–"}</td><td class="num"><span class="ts-avg tone-${scoreTone(portAvg(pt))}">${fmt1(portAvg(pt))}</span></td>`}</tr>`).join("")}
+          ${ports.map(pt => `<tr data-srow="${pt.id}">${tsPortCell(x, pt)}${pt.skip ? `<td colspan="3" class="num c-miss"><small>${skipMsg(pt.kind).split(" · ").map(w => `<span class="nw">${w}</span>`).join(" · ")}</small></td>` : `<td class="num">${pt.s1??"–"}</td><td class="num">${pt.s2??"–"}</td><td class="num"><span class="ts-avg tone-${scoreTone(portAvg(pt))}">${fmt1(portAvg(pt))}</span></td>`}</tr>`).join("")}
           </tbody><tfoot><tr><td>Average</td><td class="num">${fmt1(a1)}</td><td class="num">${fmt1(a2)}</td><td class="num"><span class="ts-big tone-${scoreTone(cruise)}" title="Cruise score">${fmt1(cruise)}</span></td></tr></tfoot></table>`
           : `<p class="ts-empty">No ports added for this trip.</p>`}
         ${editTrip===x.id ? "" : bestOfCruise(x, ports)}
@@ -4075,7 +4094,7 @@ function bestOfCruise(x, ports){
   const medals = ["🥇","🥈","🥉"], top = ranked.map(x => x.p), rankOf = new Map(ranked.map(x => [x.p.id, x.rank]));
   return `<div class="best"><div class="ts-h"><span>🏆 Best of the cruise</span></div>
     ${top.map((p, i) => { const n = noteBullets(stopNoteText(p)).length;
-      return `<button type="button" class="best-row" data-stopnoteview="${x.id}|${p.id}" aria-label="Open the ${esc(hlCity(p))} highlights"><span class="best-m" aria-hidden="true">${medals[rankOf.get(p.id)]}</span><span class="best-t"><b>${miniFlag(p.name)}<span>${esc(hlCity(p))}</span></b><small class="${n ? "go" : ""}">${n ? `⭐ ${n} highlight${n === 1 ? "" : "s"}` : "No highlights yet"}</small></span><span class="tr-score sm tone-${scoreTone(portAvg(p))}">${fmt1(portAvg(p))}</span><span class="best-chev" aria-hidden="true">›</span></button>`; }).join("")}
+      return `<button type="button" class="best-row" data-stopnoteview="${x.id}|${p.id}" aria-label="Open the ${esc(hlCity(p))} highlights"><span class="best-m" aria-hidden="true">${medals[rankOf.get(p.id)]}</span><span class="best-body"><span class="best-t"><b>${miniFlag(p.name)}<span>${esc(hlCity(p))}</span></b><small class="${n ? "go" : ""}">${n ? `<span class="nw">⭐ ${n}</span> <span class="nw">highlight${n === 1 ? "" : "s"}</span>` : "No highlights yet"}</small></span><span class="best-end"><span class="tr-score sm tone-${scoreTone(portAvg(p))}">${fmt1(portAvg(p))}</span><span class="best-chev" aria-hidden="true">›</span></span></span></button>`; }).join("")}
   </div>`;
 }
 // 📖 printable Cruise Journal for one trip (black and white, like the ports list)
@@ -4108,7 +4127,7 @@ function buildJournalPDF(t){
     para(head, 12.5, true);
     const meta = [p.date ? fmtDate(p.date, {weekday:"short", month:"short", day:"numeric", year:"numeric"}) : "",
       wx ? `${wx.hi !== "" && wx.hi != null ? toUnit(wx.hi) + degU() : ""}${wx.lo !== "" && wx.lo != null ? " / " + toUnit(wx.lo) + degU() : ""}` : "",
-      p.skip ? "Missed - not scored" : (p.s1 != null || p.s2 != null) ? `${t.p1} ${p.s1 ?? "-"}  ·  ${t.p2} ${p.s2 ?? "-"}  ·  Avg ${fmt1(portAvg(p))}` : ""].filter(Boolean).join("     ");
+      p.skip ? skipMsg(p.kind).replace(/^\S+\s/,"").replace(" · "," - ") : (p.s1 != null || p.s2 != null) ? `${t.p1} ${p.s1 ?? "-"}  ·  ${t.p2} ${p.s2 ?? "-"}  ·  Avg ${fmt1(portAvg(p))}` : ""].filter(Boolean).join("     ");
     if(meta) para(meta, 9.5, false, 14);
     noteBullets(stopNoteText(p)).forEach(b => { const ls = wrapText(b, 10.5, W - 2*M - 34);
       ls.forEach((l, k) => { need(15); if(!k) text(M + 18, y - 10.5, "•", 10.5, true); text(M + 30, y - 10.5, l, 10.5, false); y -= 14.5; }); });
