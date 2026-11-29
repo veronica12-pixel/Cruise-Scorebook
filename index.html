@@ -1113,11 +1113,16 @@ tr.srch-flash{animation:none}tr.srch-flash>td{animation:srchRow 2.4s ease}
 .cabbtn:active{box-shadow:inset 0 -1px 0 rgba(0,0,0,.05),0 1px 0 var(--edge),0 2px 4px rgba(60,110,170,.2)}
 .cabbtn .cb-q{font-size:14px;color:var(--muted)}
 
-/* points list: each hand (one player's run of points until the other scores) in its own color */
-.pts-list li[class^="hc"]{border-left:4px solid var(--hcol);padding-left:6px}
-.pts-list li[class^="hc"] .pts-v{color:var(--hcol)}
-.pts-list li.hc0{--hcol:#2E5C8A}.pts-list li.hc1{--hcol:#B24A2B}.pts-list li.hc2{--hcol:#2E7D4F}.pts-list li.hc3{--hcol:#7A3FA0}
-.pts-hand{font-style:normal;font-size:11.5px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:999px;background:#fff;color:var(--hcol);border:1px solid var(--hcol);vertical-align:2px}
+/* points list: fits with large text too (columns sized to the text, nothing clipped) */
+.pts-list li{grid-template-columns:auto minmax(0,1fr) auto !important;gap:4px 8px !important;padding-left:6px !important;padding-right:8px !important}
+.pts-list li.pts-hd span{white-space:nowrap;letter-spacing:.04em}
+.pts-list li .pts-v,.pts-list li .pts-t{white-space:nowrap}
+/* when the text is large for the column, the numbers shrink a little instead of touching */
+.pts-list{container-type:inline-size}
+@container (max-width:200px){.pts-list li .pts-v{font-size:min(1em,11.5cqi)}.pts-list li .pts-t{font-size:min(17px,12.5cqi)}.pts-list li .pts-i{font-size:min(11px,7cqi)}}
+.pts summary{grid-template-columns:minmax(0,1fr) auto}
+.pts summary .chev{flex:none;width:26px;height:26px;font-size:12px}
+
 
 .sk-bottle{background:linear-gradient(#F3FBFD,#DDF1F6);border:3px solid #A9DCE6;color:#1F4E5E}
 .sk-bottle .sk-ls b{background:#D2EEF4}
@@ -1144,25 +1149,34 @@ tr.srch-flash{animation:none}tr.srch-flash>td{animation:srchRow 2.4s ease}
 /* other cruise lines: just the cabin number, no link */
 .cabtag{display:inline-block;align-self:flex-start;margin:8px 0 6px;padding:4px 12px;border-radius:999px;background:#EEF5FC;border:1.5px solid #CFE0F2;font:700 14px var(--body);color:var(--ink)}
 
-/* compact trip summary rows */
-.ts-ports{table-layout:fixed}
-.ts-ports th:nth-child(2),.ts-ports th:nth-child(3){width:46px}
-.ts-ports th:last-child{width:48px !important}
-.ts-ports th{overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important;word-break:normal !important;overflow-wrap:normal !important;font-size:10.5px !important;line-height:1.2 !important}
-.ts-ports td:first-child{overflow:hidden}
-.ts-n .shipb.sm{height:22px;padding:0 4px;gap:1px;font-size:12px;margin:0 0 0 2px;flex:none}
-.ts-n .shipb.sm .shipe{font-size:14px}
-.ts-ports td{padding:5px 3px}
-.ts-n{display:flex;align-items:center;gap:6px;min-width:0}
-.ts-n b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ts-n .mflag{width:20px;height:14px;flex:none;border-radius:2px}
-.ts-l2{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:2px;font-size:12px;color:var(--muted);white-space:nowrap}
-.ts-l2 .wxchip{margin:0;padding:0;font-size:12px;line-height:20px;background:none;border:0;box-shadow:none;gap:1px;letter-spacing:-.2px}
-.ts-l2 .ts-d{white-space:nowrap}
-.tsi{display:inline-grid;place-items:center;width:24px;height:22px;padding:0;border-radius:7px;font-size:12.5px;flex:none;--face:#FFF3C4;--edge:#E3C443;box-shadow:0 2px 0 var(--edge)}
-.ts-l2 .shipb.sm{height:22px;padding:0 4px;gap:1px;font-size:12px;margin:0;flex:none}
-.ts-l2 .shipb.sm .shipe{font-size:14px}
-.ts-ports .ts-avg{min-width:34px;height:26px;border-radius:9px}
+/* compact trip summary rows: a grid per row, columns sized in em so they grow with the phone's text size */
+.ts-ports{display:block;width:100%}
+.ts-ports thead,.ts-ports tbody,.ts-ports tfoot{display:block}
+.ts-ports tr{display:grid;grid-template-columns:minmax(0,1fr) 2.7em 2.7em 3.3em;align-items:center;column-gap:4px;border-top:1px solid var(--line)}
+.ts-ports thead tr{border-top:0;border-bottom:1px solid var(--line)}
+.ts-ports td,.ts-ports th{border:0 !important;padding:2px 2px;width:auto !important;max-width:none !important}
+.ts-ports th{overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important;word-break:normal !important;overflow-wrap:normal !important;font-size:.72em !important;line-height:1.2 !important;text-align:center !important}
+.ts-ports th:first-child{text-align:left !important}
+.ts-ports tbody tr{grid-template-areas:"n n n n" "i s1 s2 av";padding:5px 0}
+.ts-ports tbody td.c-n{grid-area:n;text-align:left;padding-bottom:0}
+.ts-ports tbody td.c-i{grid-area:i;text-align:left;min-width:0}
+.ts-ports tbody td.num{text-align:center}
+.ts-ports tbody td.c-miss{grid-column:2 / span 3;text-align:right}
+.ts-ports tfoot tr{border-top:2px solid var(--line);padding-top:6px}
+.ts-ports tfoot td{text-align:center;padding-top:6px}.ts-ports tfoot td:first-child{text-align:left}
+.ts-n{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.ts-n b{font-size:1.07em;overflow-wrap:anywhere}
+.ts-n .mflag{width:1.4em;height:1em;flex:none;border-radius:2px}
+.ts-l2 .shipb.sm{height:auto;padding:0;gap:2px;font-size:1em;font-weight:800;color:#2F4A63;margin:0;flex:none;background:none;border:0;box-shadow:none;line-height:1.6}
+.ts-l2 .shipb.sm .shipe{font-size:1.05em}
+.ts-l2{display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px;font-size:.86em;color:var(--muted)}
+.ts-l2 .wxchip{margin:0;padding:0;font-size:1em;line-height:1.6;background:none;border:0;box-shadow:none;gap:1px;letter-spacing:-.2px;white-space:nowrap}
+.ts-n .ts-d{white-space:nowrap;font-size:.86em;color:var(--muted);font-weight:600}
+.tsi{display:inline-grid;place-items:center;width:1.9em;height:1.65em;padding:0;border-radius:7px;font-size:1em;flex:none;--face:#FFF3C4;--edge:#E3C443;box-shadow:0 2px 0 var(--edge)}
+.ts-ports .ts-avg{min-width:2.5em;height:1.9em;border-radius:9px}
+.ts-ports .ts-big{font-size:1.25em}
+
+.s2-tie{display:block;font-size:26px;line-height:1.15;letter-spacing:-2px}
 </style>
 </head>
 <body>
@@ -1194,8 +1208,8 @@ tr.srch-flash{animation:none}tr.srch-flash>td{animation:srchRow 2.4s ease}
 <script>
 (function(){
 /* Bump APP_VERSION and APP_UPDATED every time a new copy is uploaded. APP_UPDATED is always Eastern time (ET). */
-const APP_VERSION = "23.4";
-const APP_UPDATED = "Nov 28, 2026, 1:15 PM ET";
+const APP_VERSION = "23.8";
+const APP_UPDATED = "Nov 29, 2026, 12:40 AM ET";
 /* Entries stay editable for 48 hours, then lock. Unlock from the Save As window (⚙️ Settings → 🔒 Editing lock). */
 const LOCK_HOURS = 48, LOCK_MS = LOCK_HOURS*3600*1000;
 let editingUnlocked = false;                       // this device only; resets when the app is reopened
@@ -1885,13 +1899,13 @@ function scoreTop(t, type){
 /* games won this trip: one clear scoreboard under the player cards (not mixed in with the points) */
 function tripSeries(game, rows){
   const total = rows.reduce((a, r) => a + r[1], 0), top = Math.max(...rows.map(r => r[1]));
-  const crown = w => total && w === top && rows.filter(r => r[1] === top).length === 1 ? ' <span aria-label="leading">👑</span>' : "";
+  const crown = w => total && w === top && (rows.length > 2 || rows.filter(r => r[1] === top).length === 1) ? ' <span aria-label="leading">👑</span>' : "";
   if(rows.length === 2){
     const [a, b] = rows, pa = total ? Math.round(a[1] / total * 100) : 50;
     return `<div class="series2" role="group" aria-label="${esc(game)} games won this trip">
       <div class="s2-h">🏆 ${esc(game)} games won this trip</div>
       <div class="s2-row"><div class="s2-p p1"><b class="num">${a[1]}</b><span>${esc(a[0])}${crown(a[1])}</span></div>
-        <div class="s2-vs">${total ? `${total} game${total === 1 ? "" : "s"}` : "no games yet"}</div>
+        <div class="s2-vs">${total && a[1] === b[1] ? `<span class="s2-tie" aria-hidden="true">👑👑</span>tied · ${total} game${total === 1 ? "" : "s"}` : total ? `${total} game${total === 1 ? "" : "s"}` : "no games yet"}</div>
         <div class="s2-p p2"><b class="num">${b[1]}</b><span>${esc(b[0])}${crown(b[1])}</span></div></div>
       ${total ? `<div class="s2-bar" aria-hidden="true"><i class="p1" style="width:${pa}%"></i><i class="p2" style="width:${100 - pa}%"></i></div>` : ""}
     </div>`;
@@ -3139,17 +3153,13 @@ function sheet(title, text, okLabel, onOk, danger){
 /* per-player points drop-downs */
 const openPanels = {1:false, 2:false};
 function pointsPanels(t, log){
-  // a "hand" = one player's run of points until the other player scores; each hand gets the next color
-  const tot = {1:0, 2:0}, rows = {1:[], 2:[]}; let hand = -1, prev = null;
-  log.forEach(e => { if(e.p !== prev){ hand++; prev = e.p; } tot[e.p] += e.v; rows[e.p].push({v:e.v, total:tot[e.p], hand}); });
-  [1, 2].forEach(n => { const list = rows[n]; list.forEach((r, i) => { r.last = !list[i + 1] || list[i + 1].hand !== r.hand;
-    if(r.last){ const same = list.filter(x => x.hand === r.hand); r.sum = same.length > 1 ? same.reduce((a, x) => a + x.v, 0) : null; } });
-    let k = -1, ph = null; list.forEach(r => { if(r.hand !== ph){ k++; ph = r.hand; } r.col = k % 4; }); });
+  const tot = {1:0, 2:0}, rows = {1:[], 2:[]};
+  log.forEach(e => { tot[e.p] += e.v; rows[e.p].push({v:e.v, total:tot[e.p]}); });
   const panel = n => {
     const name = n===1 ? t.p1 : t.p2, list = rows[n];
     return `<details class="pts p${n}" data-panel="${n}" ${openPanels[n] ? "open" : ""}>
       <summary><span class="pts-name">${esc(name)}</span><span class="pts-count">Points · ${list.length ? list.length + (list.length===1?" entry":" entries") : "none yet"}</span><span class="chev" aria-hidden="true">▾</span></summary>
-      ${list.length ? `<ol class="pts-list"><li class="pts-hd" aria-hidden="true"><span></span><span>Added</span><span>Total</span></li>${list.map((r,i) => `<li class="hc${r.col}"><span class="pts-i">${i+1}</span><span class="pts-v ${r.v<0?"neg":""}">${r.v>0?"+":"−"}${Math.abs(r.v)}${r.last && r.sum != null ? `<em class="pts-hand" title="Points this hand">= ${r.sum}</em>` : ""}</span><span class="pts-t">${r.total}</span></li>`).reverse().join("")}</ol>` : `<p class="pts-empty">No points added yet.</p>`}
+      ${list.length ? `<ol class="pts-list"><li class="pts-hd" aria-hidden="true"><span></span><span>Added</span><span>Total</span></li>${list.map((r,i) => `<li><span class="pts-i">${i+1}</span><span class="pts-v ${r.v<0?"neg":""}">${r.v>0?"+":"−"}${Math.abs(r.v)}</span><span class="pts-t">${r.total}</span></li>`).reverse().join("")}</ol>` : `<p class="pts-empty">No points added yet.</p>`}
     </details>`;
   };
   return `<div class="pts-wrap"><div class="pts-head"><span>#</span><span>Points</span><span>Total</span></div>${panel(1)}${panel(2)}</div>`;
@@ -3632,7 +3642,7 @@ function tripRecord(x, cur){
         ${editTrip!==x.id && routeMapFor(x) ? `<button type="button" class="mapcard photo tripmapcard" data-routezoom="${x.id}" aria-label="Enlarge the itinerary map"><img src="${esc(routeMapFor(x).src)}" alt="${esc(routeMapFor(x).alt)}"><span class="zoomtag">Tap to enlarge</span></button>`
           : editTrip!==x.id && ports.length ? `<div class="mapcard tripmapcard"><canvas data-tripmap="${x.id}" role="img" aria-label="Map of the ports on this trip"></canvas><div class="mapnote"></div></div>` : ""}
         ${editTrip===x.id ? tripEditor(x, ports) : ports.length ? `<table class="ts-ports"><thead><tr><th>Port</th><th class="c1">${esc(x.p1)}</th><th class="c2">${esc(x.p2)}</th><th>Avg</th></tr></thead><tbody>
-          ${ports.map(pt => `<tr data-srow="${pt.id}"><td>${tsPortCell(x, pt)}</td>${pt.skip ? `<td colspan="3" class="num"><small>🚫 Missed · not scored</small></td>` : `<td class="num">${pt.s1??"–"}</td><td class="num">${pt.s2??"–"}</td><td class="num"><span class="ts-avg tone-${scoreTone(portAvg(pt))}">${fmt1(portAvg(pt))}</span></td>`}</tr>`).join("")}
+          ${ports.map(pt => `<tr data-srow="${pt.id}">${tsPortCell(x, pt)}${pt.skip ? `<td colspan="3" class="num c-miss"><small>🚫 Missed · not scored</small></td>` : `<td class="num">${pt.s1??"–"}</td><td class="num">${pt.s2??"–"}</td><td class="num"><span class="ts-avg tone-${scoreTone(portAvg(pt))}">${fmt1(portAvg(pt))}</span></td>`}</tr>`).join("")}
           </tbody><tfoot><tr><td>Average</td><td class="num">${fmt1(a1)}</td><td class="num">${fmt1(a2)}</td><td class="num"><span class="ts-big tone-${scoreTone(cruise)}" title="Cruise score">${fmt1(cruise)}</span></td></tr></tfoot></table>`
           : `<p class="ts-empty">No ports added for this trip.</p>`}
         ${editTrip===x.id ? "" : bestOfCruise(x, ports)}
@@ -4016,8 +4026,9 @@ function tsPortCell(x, pt){
   const hl = stopNoteText(pt) ? `<button type="button" class="tsi b3d" data-stopnoteview="${x.id}|${pt.id}" aria-label="${esc(hlCity(pt))} highlights">📖</button>` : "";
   const pv = pastVisits(x, pt).length ? `<button type="button" class="tsi b3d" data-pastvisit="${x.id}|${pt.id}" aria-label="Last time in ${esc(hlCity(pt))}">💡</button>` : "";
   const sh = pt.skip ? "" : shipsLine(x, pt, true);
-  return `<div class="ts-n" title="${esc(pt.name)}">${miniFlag(pt.name)}<b>${esc(hlCity(pt))}</b>${sh}</div>
-    <div class="ts-l2">${pt.date ? `<span class="ts-d">${esc(fmtDate(pt.date, {month:"short", day:"numeric"}))}</span>` : ""}${wxChip(pt, x)}${hl}${pv}</div>`;
+  // two cells: the name gets the whole first line; date · weather · 📖 share the second line with the scores
+  return `<td class="c-n"><div class="ts-n" title="${esc(pt.name)}">${miniFlag(pt.name)}<b>${esc(hlCity(pt))}</b>${pt.date ? `<span class="ts-d">${esc(fmtDate(pt.date, {month:"short", day:"numeric"}))}</span>` : ""}</div></td>
+    <td class="c-i"><div class="ts-l2">${wxChip(pt, x)}${hl}${pv}${sh}</div></td>`;
 }
 function hlAndShips(x, pt){
   const h = highlightButtons(x, pt, true), sh = pt.skip ? "" : shipsLine(x, pt, true);
@@ -4949,7 +4960,7 @@ function tieToast(){
   if(!el){ el = document.createElement("div"); el.id = "tieToast"; el.className = "tietoast"; el.setAttribute("role", "status"); document.body.appendChild(el); }
   el.textContent = "🤝 All tied up!"; el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
 }
-function playTie(){ withAudio(neckNotes); }
+function playTie(){ afterDing(() => withAudio(neckNotes)); }
 function neckNotes(ac){
   // game-show suspense: "dun … dun … DUNNN!"
   const t0 = ac.currentTime + 0.04, out = ac.createGain(); out.gain.value = 0.6; out.connect(ac.destination);
@@ -4980,9 +4991,13 @@ function leadCheck(key, scores, lowWins){
   // the bugle: a new leader, or whoever breaks a tie (even the one who led before it)
   if(((prev !== -1 && prev !== now) || afterTie) && sndOn("lead")) playLead();
 }
-function playLead(){ withAudio(leadNotes); }
+function playLead(){ afterDing(() => withAudio(leadNotes)); }
 // 🎵 a single soft marimba note every time points are added
-function scoreDing(){ if(sndOn("ding")) withAudio(dingNote); }
+let lastDing = 0;
+function scoreDing(){ if(sndOn("ding")){ lastDing = Date.now(); withAudio(dingNote); } }
+// the lead bugle and the tie jingle wait until the score "tok" has finished (about half a second)
+const DING_GAP = 550;
+function afterDing(fn){ const wait = DING_GAP - (Date.now() - lastDing); if(wait > 0) setTimeout(fn, wait); else fn(); }
 function dingNote(ac){
   const t = ac.currentTime + 0.01, out = ac.createGain(); out.gain.value = 0.55; out.connect(ac.destination);
   [[523.25, 1, .18], [2093, .35, .04], [1569.8, .1, .05]].forEach(([f, v, d]) => {
