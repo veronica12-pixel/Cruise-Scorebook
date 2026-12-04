@@ -392,6 +392,10 @@ nav.tabs button[aria-current="page"]{color:var(--on-pastel);background:linear-gr
 .series-row span{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .series-row b{font-family:var(--display);font-weight:800;font-size:22px;line-height:1}
 .series-row .lead{border-color:rgba(47,42,66,.45)}
+/* win pop-up: name on top, wins underneath, both centered, so big text never crowds them */
+.trophy-card .series-row div{flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 8px 9px;text-align:center}
+.trophy-card .series-row span{max-width:100%}
+.trophy-card .series-row b{font-size:26px}
 /* cards or dominoes tossed all around the popup */
 .stage{position:relative;width:100%;max-width:310px;display:flex;justify-content:center}
 .stage .trophy-card{z-index:1}
@@ -574,10 +578,18 @@ nav.tabs button{font-size:11.5px}
 .tripgroup span{font-size:12px;color:var(--muted);font-weight:700}
 .curtrip{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:16px;background:var(--accent-soft);border:2px solid var(--accent);margin-bottom:6px}
 .curtrip select{width:100%;font-weight:700}
-.trip-tools{display:flex;gap:8px;margin:10px 0 4px}
-.trip-tools .tool{flex:1;padding:10px 8px;font-size:15px;font-weight:800;white-space:nowrap;--face:var(--surface);--edge:var(--line);color:var(--ink);border-radius:14px}
-.trip-tools .tool.on{--face:var(--accent-soft);--edge:var(--accent)}
-.trip-tools .tchev{font-size:11px;opacity:.6;margin-left:2px}
+.trip-tools{display:flex;gap:10px;margin:10px 0 10px}
+/* same soft sea-blue 3D style as the Edit Trip button */
+.trip-tools .tool{flex:1;padding:10px 12px 12px;font-size:16px;font-weight:800;white-space:normal;border-radius:14px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  --face:#E6F1FC;--edge:#A9C8E8;color:#1F3F66;
+  background:linear-gradient(180deg,#FFFFFF 0%,#EAF4FD 45%,#CFE4F7 100%);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.05),0 5px 0 var(--edge),0 9px 14px rgba(60,110,170,.22)}
+.trip-tools .tool.on{--edge:#7FA9D6;
+  background:linear-gradient(180deg,#F4F9FF 0%,#D6E9FA 50%,#BCD8F2 100%)}
+.trip-tools .tchev{font-size:11px;color:#4A6C92;opacity:.85;margin-left:6px}
+.trip-tools .tool b{font-size:16px;font-weight:800;color:#1F3F66;display:inline-flex;align-items:center}
+.trip-tools .tool small{font-size:12.5px;font-weight:700;color:#4A6C92;line-height:1.35;text-align:center}
 .form.compact{gap:6px 10px;margin:8px 0 4px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
 .form.compact label,.hotels-compact .form label{font-size:12px;gap:2px}
 .form.compact input,.hotels-compact input,.hotels-compact select{padding:5px 10px;min-height:38px;border-radius:10px}
@@ -641,6 +653,19 @@ nav.tabs button{font-size:11.5px}
 .ts-big{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;font:800 19px/1 var(--display);color:#2F2A42;border:2.5px solid rgba(255,255,255,.95);
   background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.9) 0,rgba(255,255,255,0) 48%),var(--tc);box-shadow:0 4px 0 var(--te),0 7px 12px rgba(60,40,90,.2)}
 .ts-rate{width:100%;min-height:44px}
+.ts-acts{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 4px}
+.ts-acts{justify-content:center}
+.ts-acts .ts-edit{--face:#EDE6FB;--edge:#B9A6E6;color:#3E2A78;flex:0 1 auto;max-width:100%;white-space:normal!important;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 18px 10px!important;margin-bottom:6px!important}
+.ts-acts .ts-edit{width:100%;gap:7px;padding:10px 12px 12px!important}
+/* soft sea blue, same family as the Notes and cabin buttons */
+.ts-acts .ts-edit:not(.unlocked){--face:#E6F1FC;--edge:#A9C8E8;color:#24476F;gap:3px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#EAF4FD 45%,#CFE4F7 100%);
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.05),0 5px 0 var(--edge),0 9px 14px rgba(60,110,170,.22)}
+.ts-acts .ts-edit b{color:#1F3F66;display:inline-flex;align-items:center}
+.ts-acts .ts-edit small{font-size:12.5px;font-weight:700;color:#4A6C92;line-height:1.35;text-align:center}
+.sea-ic{font-size:17px;margin-right:9px}.sea-ic.r{margin:0 0 0 9px}
+.ts-edit b{font-size:16px;font-weight:800}
+.ts-acts .ts-rate{flex:0 1 auto;min-width:9.5em;width:auto;margin:0;min-height:40px;padding:8px 12px;font-size:15px;white-space:nowrap}
 .ts-empty{margin:0;font-size:13px;color:var(--muted)}
 
 
@@ -1109,7 +1134,9 @@ tr.srch-flash{animation:none}tr.srch-flash>td{animation:srchRow 2.4s ease}
 .notesbtn .nb-ic{font-size:18px}
 .notesbtn b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#EEE6FB;color:#5B3F9E;font-size:13px}
 .notes-scrim{z-index:9}
-.notes-sheet{max-height:86vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.notes-sheet{max-height:86vh;max-height:86dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.notes-sheet>*{flex-shrink:0}
+.notes-sheet .tr-sec.notes{overflow:visible}
 .ns-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ns-top h3{margin:0;font-size:20px}
 .notes-sheet .tr-sec.notes{border:0;box-shadow:none;padding:0;margin:0;background:none}
@@ -1131,8 +1158,8 @@ tr.srch-flash{animation:none}tr.srch-flash>td{animation:srchRow 2.4s ease}
 .pts-list li.pts-hd span{white-space:nowrap;letter-spacing:.04em}
 .pts-list li .pts-v,.pts-list li .pts-t{white-space:nowrap}
 /* when the text is large for the column, the numbers shrink a little instead of touching */
-.pts-list{container-type:inline-size}
-@container (max-width:200px){.pts-list li .pts-v{font-size:min(1em,11.5cqi)}.pts-list li .pts-t{font-size:min(17px,12.5cqi)}.pts-list li .pts-i{font-size:min(11px,7cqi)}}
+/* (sized from the screen width, not a container query: iPhone Safari sometimes drew the # and Total columns blank) */
+.pts-list li .pts-v{font-size:min(1em,5.1vw)}.pts-list li .pts-t{font-size:min(17px,5.6vw)}.pts-list li .pts-i{font-size:min(11px,3.2vw)}
 .pts summary{grid-template-columns:minmax(0,1fr) auto}
 .pts summary .chev{flex:none;width:26px;height:26px;font-size:12px}
 
@@ -1222,8 +1249,8 @@ tr.srch-flash{animation:none}tr.srch-flash>td{animation:srchRow 2.4s ease}
 <script>
 (function(){
 /* Bump APP_VERSION and APP_UPDATED every time a new copy is uploaded. APP_UPDATED is always Eastern time (ET). */
-const APP_VERSION = "24.3";
-const APP_UPDATED = "Nov 29, 2026, 3:55 PM ET";
+const APP_VERSION = "25.4";
+const APP_UPDATED = "Dec 4, 2026, 3:45 PM ET";
 /* Entries stay editable for 48 hours, then lock. Unlock from the Save As window (⚙️ Settings → 🔒 Editing lock). */
 const LOCK_HOURS = 48, LOCK_MS = LOCK_HOURS*3600*1000;
 let editingUnlocked = false;                       // this device only; resets when the app is reopened
@@ -1506,7 +1533,8 @@ function commit(){
    game, each port, and each player's vote on a port — and a device only
    sends the pieces it actually changed. So Alessandra and Kirk can score the
    same port at the same time on different phones and both votes are kept.
-   Which trip a device is looking at stays on that device. */
+   The trip picked as the current one is shared too (record "active"), so
+   choosing it on one device switches the phones and the computer. */
 const FB_CONFIG = {
   apiKey: ["AIzaSyDWceP3CnO43wj6", "xSu_FQ2jQ9N-LVxSKr8"].join(""),
   authDomain: "household-tasks-cb3ca.firebaseapp.com",
@@ -1553,7 +1581,9 @@ function toTree(st){
     const {games, ports, hotels, cur, scala, ...info} = t;
     trips[t.id] = clone({info, games: byId(games), ports: byId(ports), hotels: byId(hotels), cur, scala});
   });
-  return {v:3, trips};
+  const tree = {v:3, trips};
+  if(st.activeTripId) tree.active = st.activeTripId;
+  return tree;
 }
 function fromTree(tree, keepActive){
   const trips = Object.values((tree && tree.trips) || {}).filter(x => x && x.info && x.info.id).map(x => {
@@ -1692,6 +1722,7 @@ function onCloudValue(raw){
   cloud.ok = true; cloud.error = ""; cloud.code = ""; cloud.lastSync = Date.now();
   checkVersion(raw && raw.meta && raw.meta.latestVersion);
   let remote = raw && raw.trips ? {v:3, trips: raw.trips} : null;
+  if(remote && raw.active) remote.active = raw.active;
   const fromOld = !remote && !!(raw && raw.state);   // older single-blob format
   if(fromOld){ try { const old = JSON.parse(raw.state); if(old && old.trips) remote = toTree(migrate(old)); } catch(e){} }
   const first = !cloud.ready;
@@ -1718,9 +1749,12 @@ function onCloudValue(raw){
     const tree = applyPatch(remote, outbox);          // changes from this device not yet confirmed always stay
     tree.v = 3;
     rememberSynced(tree);
+    // the current trip was switched on another device: follow it here
+    const pickedElsewhere = tree.active && tree.active !== state.activeTripId && state.trips.some(x => x.id === tree.active);
+    if(pickedElsewhere && sameAsCloud(tree.trips || {}, toTree(state).trips)){ state.activeTripId = tree.active; editTrip = null; saveLocal(); if(!typingNow()) redraw(); else showState(state); }
     if(!sameAsCloud(tree.trips || {}, toTree(state).trips)){
       const seen = new Set(trip().games.map(g => g.id));
-      const next = fromTree(tree, state.activeTripId), kept = next && protectUnfinished(next, state);
+      const next = fromTree(tree, tree.active || state.activeTripId), kept = next && protectUnfinished(next, state);
       if(next) showState(next);
       if(kept) pushCloud();      // put the unfinished scores back for the other devices too
       // a win recorded on the other phone (even hours ago, while one phone was offline):
@@ -2926,8 +2960,7 @@ function renderTrips(){
       <select id="curTrip">${(([s, u]) => [...s, ...u])(tripGroups().map(g => g[1])).concat(tripGroups()[2].filter(x => x.id === t.id)).map(x => `<option value="${x.id}" ${x.id === t.id ? "selected" : ""}>${esc(titleCase(x.name))}${x.start ? " · " + esc(fmtDate(x.start,{month:"short", year:"numeric"})) : ""}</option>`).join("")}</select>
     </div>
     <div class="trip-tools">
-      <button type="button" class="tool b3d ${detailsOpen ? "on" : ""}" data-act="tgldetails" aria-expanded="${detailsOpen}">✏️ Trip details <span class="tchev">${detailsOpen ? "▴" : "▾"}</span></button>
-      <button type="button" class="tool b3d ${hotelsOpen ? "on" : ""}" data-act="tglhotels" aria-expanded="${hotelsOpen}">🏨 Hotels${(t.hotels||[]).length ? ` · ${(t.hotels||[]).length}` : ""} <span class="tchev">${hotelsOpen ? "▴" : "▾"}</span></button>
+      <button type="button" class="tool b3d ${detailsOpen ? "on" : ""}" data-act="tgldetails" aria-expanded="${detailsOpen}" aria-label="${detailsOpen ? "Close trip details" : "Open trip details: ship, cabin, dates, ports, players and hotels"}"><b><span class="sea-ic" aria-hidden="true">✏️</span>Trip Details<span class="tchev">${detailsOpen ? "▴" : "▾"}</span></b><small>Ship · Cabin · Dates · Ports · Players · Hotels${(t.hotels||[]).length ? ` (${(t.hotels||[]).length})` : ""}</small></button>
     </div>
     ${detailsOpen ? `<div class="form compact">
       <div class="full shipcab">
@@ -2949,7 +2982,7 @@ function renderTrips(){
       </div>` : ""}
       ${extraPlayers(t).length ? `<p class="full set-note" style="margin:2px 0 0">Extra players are filled in for you when you tap <b>Add a player</b> in a game on this trip.</p>` : ""}
     </div>` : ""}
-    ${hotelsOpen ? `<div class="hotels-compact">${hotelsSection(t)}</div>` : ""}
+    ${detailsOpen ? `<div class="hotels-compact">${hotelsSection(t)}</div>` : ""}
     <div class="section-h has-srch"><h2>All trips</h2><button type="button" class="srchbtn" data-search aria-label="Search everything">${SRCH_ICON}</button></div>
     ${tripGroups().map(([label, list], gi) => !list.length ? "" : gi === 2
       ? `<button type="button" class="b3d voyages" data-act="togglecompleted" aria-expanded="${completedOpen}" aria-label="Completed trips, ${list.length}">
@@ -3074,7 +3107,7 @@ function renderSettings(){
     ["display", "🌡️", "Temperature & clock", `°${st.temp} · ${st.clock === "24" ? "24-hour" : "12-hour"}`, "#D8F5F2", "#6CC2BA", `${seg("temp", [["F", "°F Fahrenheit"], ["C", "°C Celsius"]])}<div style="height:8px"></div>${seg("clock", [["12", "12-hour · 2:30 PM"], ["24", "24-hour · 14:30"]])}`],
     ["players", "👥", "Players", `${st.p1} & ${st.p2}${usualPlayers().length ? " · " + usualPlayers().length + " usual player" + (usualPlayers().length === 1 ? "" : "s") : ""}`, "#FFF1C9", "#E0B348",
       `<div class="set-two"><label class="set-lbl">Player 1<input class="set-in" data-sett="p1" value="${esc(st.p1)}" maxlength="18" autocomplete="off"></label><label class="set-lbl">Player 2<input class="set-in" data-sett="p2" value="${esc(st.p2)}" maxlength="18" autocomplete="off"></label></div>
-      <p class="set-note">To rename players on a trip you're already on, use ✏️ Trip details on the Trips tab.</p>
+      <p class="set-note">To rename players on a trip you're already on, use ✏️ Trip Details on the Trips tab.</p>
     <h3 class="sx-h3">⭐ Usual players</h3><p class="set-note" style="margin:0 0 10px">People you often play with. They show up as quick choices when you tap <b>Add a player</b> in any game.</p>
       ${usualPlayers().length ? `<div class="up-list">${usualPlayers().map((n, i) => `<span class="up-chip">${esc(n)}<button type="button" data-updel="${i}" aria-label="Remove ${esc(n)}">×</button></span>`).join("")}</div>` : `<p class="set-note" style="margin:0 0 10px">No usual players yet.</p>`}
       <div class="up-add"><input class="set-in" id="upName" placeholder="Name, e.g. Mo" maxlength="18" autocomplete="off" enterkeyhint="done"><button type="button" class="b3d set-mini" id="upAdd">Add</button></div>
@@ -3655,8 +3688,7 @@ function tripRecord(x, cur){
             <div class="who a"><span>${esc(x.p1)}</span><b class="num">${w.w1}</b></div>
             <div class="who k"><span>${esc(x.p2)}</span><b class="num">${w.w2}</b></div></div>`).join("")}
         </div>
-        ${pastLocked(x) ? "" : `<button type="button" class="btn primary b3d ts-rate" data-rateports="${x.id}">Rate these ports</button>`}
-        ${pastLocked(x) ? `<span class="port-note">🔒 Completed trip · locked. Unlock in ⚙️ Settings to edit or delete.</span>` : `<button type="button" class="btn b3d ts-rate ${editTrip===x.id ? "lockbtn unlocked" : ""}" data-edittrip="${x.id}">${editTrip===x.id ? "✓ Done editing" : "✏️ Edit score, ports and hotels"}</button>`}
+        ${pastLocked(x) ? `<span class="port-note">🔒 Completed trip · locked. Unlock in ⚙️ Settings to edit or delete.</span>` : `<div class="ts-acts"><button type="button" class="btn b3d ts-rate ts-edit ${editTrip===x.id ? "lockbtn unlocked" : ""}" data-edittrip="${x.id}" aria-label="${editTrip===x.id ? "Done editing" : "Edit ports, hotels, embarkation and disembarkation, notes"}">${editTrip===x.id ? "✓ Done editing" : `<b><span class="sea-ic" aria-hidden="true">⚓</span>Edit Trip<span class="sea-ic r" aria-hidden="true">⚓</span></b><small>Ports · Hotels · Embark · Disembark · Notes</small>`}</button></div>`}
         <div class="ts-h"><span>Ports of call</span><span>${cruise!==null?`Cruise score <b>${fmt1(cruise)}</b>/10`:"Not rated yet"}</span></div>
         ${editTrip!==x.id && routeMapFor(x) ? `<button type="button" class="mapcard photo tripmapcard" data-routezoom="${x.id}" aria-label="Enlarge the itinerary map"><img src="${esc(routeMapFor(x).src)}" alt="${esc(routeMapFor(x).alt)}"><span class="zoomtag">Tap to enlarge</span></button>`
           : editTrip!==x.id && ports.length ? `<div class="mapcard tripmapcard"><canvas data-tripmap="${x.id}" role="img" aria-label="Map of the ports on this trip"></canvas><div class="mapnote"></div></div>` : ""}
@@ -3668,7 +3700,7 @@ function tripRecord(x, cur){
         ${editTrip===x.id ? "" : hotelSummary(x)}
         ${editTrip===x.id ? "" : shipsSummary(x)}
         ${editTrip===x.id ? "" : edButton(x)}
-        ${editTrip===x.id ? "" : `<div class="jn-row"><button type="button" class="btn b3d journalbtn" data-jopen="${x.id}">📖 Journal</button>${notesButton(x)}</div>`}
+        ${editTrip===x.id ? `<div class="jn-row">${notesButton(x)}</div>` : `<div class="jn-row"><button type="button" class="btn b3d journalbtn" data-jopen="${x.id}">📖 Journal</button>${notesButton(x)}</div>`}
       </div>
       </div>
       ${editingUnlocked ? `<button type="button" class="btn danger b3d resetgames" data-resetgames="${x.id}">🔓 Reset games for this trip</button>` : ""}
@@ -4192,7 +4224,8 @@ function notesButton(x){
 function drawNotesSheet(){
   const root = document.getElementById("notesRoot"); if(!root) return;
   const x = notesOpenFor && state.trips.find(t => t.id === notesOpenFor);
-  if(!x){ notesOpenFor = null; root.innerHTML = ""; return; }
+  if(!x){ notesOpenFor = null; if(root.innerHTML && !journalTrip) document.body.style.overflow = ""; root.innerHTML = ""; return; }
+  document.body.style.overflow = "hidden";
   const keep = root.querySelector(".sheet"), y = keep ? keep.scrollTop : 0;
   // a redraw (a sync from the other phone, say) keeps the box you're typing in and where the cursor was
   const a = document.activeElement, typing = a && root.contains(a) && a.tagName === "TEXTAREA" ? {id: a.id, ed: a.dataset.noteedit, s: a.selectionStart, e: a.selectionEnd} : null;
